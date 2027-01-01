@@ -16,6 +16,23 @@
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="stylesheet" href="style.css">
+<script>
+(function () {
+  var ok = ["ig", "threads", "x", "tiktok", "yt"], src = null;
+  try {
+    var q = new URLSearchParams(location.search).get("from");
+    if (ok.indexOf(q) >= 0) { sessionStorage.setItem("from", q); }
+    src = sessionStorage.getItem("from");
+  } catch (e) {}
+  if (ok.indexOf(src) < 0) { return; }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
+      var u = new URL(a.href), ct = u.searchParams.get("ct");
+      if (ct && ct.indexOf(src + "-") !== 0) { u.searchParams.set("ct", src + "-" + ct); a.href = u.toString(); }
+    });
+  });
+})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "かかりません。すべてのレベル・ステージを無料で遊べます。アプリの中に任意の課金（学習パス・広告を消す・コイン）がありますが、買わなくても学習の範囲は同じです。生徒さんの端末では、保護者の方の「購入の承認」の設定もご利用ください。"}}, {"@type": "Question", "name": "アカウントの登録や、個人情報の入力は要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "要りません。名前・メールアドレス・学校名などを入力する場面はありません。学習の記録は端末の中だけに保存します。広告と利用状況の計測のために、端末の識別子などを使うことがあります（詳しくはプライバシーポリシー）。"}}, {"@type": "Question", "name": "広告は出ますか？", "acceptedAnswer": {"@type": "Answer", "text": "出ます。画面の下のバナー広告と、生徒さんが自分で押したときだけ流れる動画広告（報酬型）です。問題に答えているバトルの画面には広告を出しません。授業中に勝手に動画広告が流れることもありません。"}}, {"@type": "Question", "name": "授業の途中で遊べなくなりませんか？", "acceptedAnswer": {"@type": "Answer", "text": "ステージに挑戦するとスタミナを使います。満タンのときは続けて6ステージ遊べて、スタミナは5分で1ずつ回復します。10分ほどの小テスト代わりなら止まりません。まちがえた単語の復習モードはスタミナを使いません。"}}, {"@type": "Question", "name": "どの端末で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "iPhone と iPad（iOS 17 以上）です。学校の iPad でも使えます。Android 版・パソコン版はありません。"}}, {"@type": "Question", "name": "先生が生徒の成績を見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "今はできません。ステージのクリア画面や、図鑑・単語帳の画面を見せてもらう形でご確認ください。先生向けの機能のご要望は、お問い合わせからお寄せください。"}}]}</script>
 </head>
 <body class="lp">

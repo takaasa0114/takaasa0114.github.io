@@ -16,6 +16,23 @@
 <link rel="icon" href="../img/icon-192.png">
 <link rel="apple-touch-icon" href="../img/icon-192.png">
 <link rel="stylesheet" href="../style.css">
+<script>
+(function () {
+  var ok = ["ig", "threads", "x", "tiktok", "yt"], src = null;
+  try {
+    var q = new URLSearchParams(location.search).get("from");
+    if (ok.indexOf(q) >= 0) { sessionStorage.setItem("from", q); }
+    src = sessionStorage.getItem("from");
+  } catch (e) {}
+  if (ok.indexOf(src) < 0) { return; }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
+      var u = new URL(a.href), ct = u.searchParams.get("ct");
+      if (ct && ct.indexOf(src + "-") !== 0) { u.searchParams.set("ct", src + "-" + ct); a.href = u.toString(); }
+    });
+  });
+})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "英単語バトル", "item": "https://takaasa0114.github.io/englishbattle/"}, {"@type": "ListItem", "position": 2, "name": "英検2級の英単語", "item": "https://takaasa0114.github.io/englishbattle/levels/eiken2.html"}, {"@type": "ListItem", "position": 3, "name": "ステップ2の単語一覧"}]}</script>
 </head>
 <body class="lp">
